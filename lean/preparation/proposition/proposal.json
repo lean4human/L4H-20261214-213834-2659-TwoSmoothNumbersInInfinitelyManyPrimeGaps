@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many indices $r$",
+      "id": "unbounded-left-prime",
+      "lean_fragment": "∀ B : ℕ, ∃ p q m n : ℕ,\n  B < p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_r$ be the $r$th prime in increasing order, and let $P(t)$ be the largest prime factor of an integer $t\\ge 2$. Are there infinitely many indices $r$ for which there exist integers $m,n$ satisfying all of the following inequalities?\n\n$$p_r<m<n<p_{r+1},\\qquad P(m)<p_{r+1}-p_r,\\qquad P(n)<p_{r+1}-p_r.$$",
+      "id": "consecutive-prime-endpoints",
+      "lean_fragment": "Nat.Prime p ∧ Nat.Prime q ∧\n  p < m ∧ m < n ∧ n < q ∧\n  (∀ t : ℕ, p < t → t < q → ¬ Nat.Prime t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_r<m<n<p_{r+1}",
+      "id": "two-distinct-interior-integers",
+      "lean_fragment": "p < m ∧ m < n ∧ n < q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(m)<p_{r+1}-p_r",
+      "id": "strict-prime-factor-bound-on-m",
+      "lean_fragment": "(∀ d : ℕ, Nat.Prime d → d ∣ m → d < q - p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(n)<p_{r+1}-p_r",
+      "id": "strict-prime-factor-bound-on-n",
+      "lean_fragment": "(∀ d : ℕ, Nat.Prime d → d ∣ n → d < q - p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7c01e139bbc1d5c5d256311083845d82c7f8888b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the infinitude question by requiring a qualifying gap with its left prime above each natural-number bound. Its two prime-factor conditions use separate universal tests on prime divisors.",
+      "credit": "Paul Erdős posed the question in Er76d, printed page 29. He also stated the single-integer density-zero result and noted that powers of two supply infinitely many gaps for that related condition. The Formal Conjectures authors recorded the two-integer question in Lean.",
+      "motivation": "Erdős asked whether infinitely many consecutive-prime gaps contain two distinct integers whose largest prime factors both fall strictly below the gap length.",
+      "statement": "Let $p_r$ be the $r$th prime in increasing order, and let $P(t)$ be the largest prime factor of an integer $t\\ge 2$. Are there infinitely many indices $r$ for which there exist integers $m,n$ satisfying all of the following inequalities?\n\n$$p_r<m<n<p_{r+1},\\qquad P(m)<p_{r+1}-p_r,\\qquad P(n)<p_{r+1}-p_r.$$",
+      "title": "Erdős Problem 932 on Two Smooth Numbers Between Consecutive Primes"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题要求任给自然数上界，都有左端素数超过此界的合格间隙，并分别对两个内点的每个素因子施加严格的间隙上界。",
+      "credit": "保罗·埃尔德什在 Er76d 印刷第 29 页提出此问，并陈述单内点条件的指标密度为零，以二的幂说明单内点条件仍有无限多个指标。Formal Conjectures 作者用 Lean 记录了两内点问题。",
+      "motivation": "埃尔德什问，是否有无穷多个相邻素数间隙，其中各有两个不同整数，且两者的最大素因子都严格小于该间隙的长度。",
+      "statement": "设 $p_r$ 为按递增顺序排列的第 $r$ 个素数，$P(t)$ 为整数 $t\\ge 2$ 的最大素因子。是否有无穷多个指标 $r$，使得存在整数 $m,n$ 同时满足下列不等式？\n\n$$p_r<m<n<p_{r+1},\\qquad P(m)<p_{r+1}-p_r,\\qquad P(n)<p_{r+1}-p_r.$$",
+      "title": "埃尔德什第 932 题的相邻素数间隙与两个光滑数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-213834-2659-TwoSmoothNumbersInInfinitelyManyPrimeGaps",
+  "review_scope": {
+    "boundary_cases": "p<m<n<q 排除端点与重复见证，素性与次序确保 q−p 是正的实际间隙。素因子等于间隙时，两方的严格不等式都排除相应内点。",
+    "correspondence": {
+      "conclusion": "每个合格间隙同时拥有两个严格有序的内点，且 m 和 n 各自的每个素因子严格小于 q−p。这样的间隙的左端素数无上界。",
+      "correspondence": "合格指标无限时，严格递增的素数列使其左端素数无上界。反过来，对任意正整数 R 取 B=p_R，得到 p=p_r>p_R，从而 r>R。因 m,n>p≥2，分别对各素因子施加上界等价于 P(m)、P(n) 各自满足该上界。",
+      "definitions": "p_r 是第 r 个素数且 p_1=2。两个端点均为素数且开区间内无其他素数，恰好给出 p_r 与 p_{r+1}。P(t) 是 t≥2 的最大素因子。",
+      "hypotheses": "每个自然数界 B 都须有素数端点 p、q 以及自然数 m、n，使 B<p 且 p<m<n<q，开区间 (p,q) 内无素数。",
+      "reviewer": "site-review-MWwUeqF8YsUHWDfGfscoFXboYA1JaR3xS9fHds70jU0",
+      "scope": "审核覆盖两内点无穷性。原刊同段的至少一个内点的零密度及二的幂例证用于说明背景。固定 Formal Conjectures 两条声明均以 sorry 留空。",
+      "source_statement": "Paul Erdős，Er76d 印刷第 29 页（PDF 第 5 页），式（10）之后、式（11）之前，以 “Is it true that for infinitely many r” 开头的问句。"
+    },
+    "dependencies": "等价性使用素数递增枚举、自然数有限初段、正整数的素因数分解及开区间顺序。冻结目标直接导入 Mathlib。固定上游只用于比对陈述，审核采用源码静态读对。",
+    "domains": "指标在题面从 1 起算，固定上游 Nat.nth 从 0 起算，平移一个指标保留相邻关系和无限性。冻结 Lean 的端点、整数见证和素因子均用自然数，原题整数见证因位于素数右侧也都为正。",
+    "nonvacuity": "间隙 (7,11) 中的 8 和 9 具有最大素因子 2 和 3，都严格小于 4，故局部条件可实现。原题进一步要求合格的左端素数无上界。",
+    "preparer": "site-publication-7c01e139bbc1d5c5d256311083845d82c7f8888b",
+    "reviewer": "site-review-MWwUeqF8YsUHWDfGfscoFXboYA1JaR3xS9fHds70jU0",
+    "source_sha256": "ef40187fc65e80c2deeb08d6116f798650526a13aad5152cf7e103f324310eeb",
+    "target_digest": "7243ec7b518e8211cf4387c2826ba70811508c7eb167e9ca510ef0bc25a36dea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 29 (PDF p. 5), the paragraph starting “Is it true that for infinitely many r” after equation (10).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated that the indices of gaps with at least one qualifying interior integer have density zero and noted that powers of two give infinitely many such indices. The Formal Conjectures authors recorded the two-integer question in Lean.",
+    "revision": "7c01e139bbc1d5c5d256311083845d82c7f8888b",
+    "sha256": "ef40187fc65e80c2deeb08d6116f798650526a13aad5152cf7e103f324310eeb"
+  },
+  "source_digest": "ef40187fc65e80c2deeb08d6116f798650526a13aad5152cf7e103f324310eeb",
+  "sources": {
+    "README.md": {
+      "sha256": "ef40187fc65e80c2deeb08d6116f798650526a13aad5152cf7e103f324310eeb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ B : ℕ, ∃ p q m n : ℕ,\n  B < p ∧ Nat.Prime p ∧ Nat.Prime q ∧\n  p < m ∧ m < n ∧ n < q ∧\n  (∀ t : ℕ, p < t → t < q → ¬ Nat.Prime t) ∧\n  (∀ d : ℕ, Nat.Prime d → d ∣ m → d < q - p) ∧\n  (∀ d : ℕ, Nat.Prime d → d ∣ n → d < q - p)\n)\n",
+    "state": "preparing",
+    "target_digest": "7243ec7b518e8211cf4387c2826ba70811508c7eb167e9ca510ef0bc25a36dea"
+  },
+  "target_id": "proposition"
+}
