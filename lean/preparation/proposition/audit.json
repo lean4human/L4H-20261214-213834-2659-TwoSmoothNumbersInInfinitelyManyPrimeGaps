@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "所有 B 都在自然数中。有限多个合格 r 产生有限多个左端点，其最大值即可堵住严格不等式。空集时 B=0 已足够。",
+      "clause": "unbounded-left-prime",
+      "conclusion": "合格指标集无限时，严格递增的 p_r 的像也无限，因而无界。反向对任意 R≥1 选 B=p_R，则所得合格 r>R。",
+      "definitions": "p_r 是按递增顺序枚举的第 r 个素数。合格指标集的像恰好是具有题中两个内点的间隙的左端素数集。",
+      "dependencies": "双向转换只用递增素数枚举、每个素数有唯一指标和自然数的有界集合有限。上游从零起算的索引平移保留无限性。",
+      "hypotheses": "每个量词实例保留相邻素端点、严格内点次序和两个素因子条件，全部针对同一素数间隙求值。",
+      "nonvacuity": "左端 7 对应合格的 r=4，供 B<7 时使用。B=7 时该间隙失效，仍需更靠后的同类见证。",
+      "quantifiers": "原问有无穷多个合格 r。Lean 对每个自然数 B 要求存在满足全部条件且左端 p 超过 B 的同一组见证。",
+      "scope_and_credit": "原刊问句的无穷性属于两个内点。2026 年 12 月的索引和 OEIS 所引陈述复述同一目标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个端点可为素数，因为排除条件只作用于严格开区间。(2,3) 是相邻素数，但缺少两个整数内点而无法成为见证。",
+      "clause": "consecutive-prime-endpoints",
+      "conclusion": "原题的两个相邻素数满足 Lean 的区间条件。反过来，对左端素数 p 取唯一指标 r，q 必是下一素数 p_{r+1}。",
+      "definitions": "两个端点为素数，且端点之间没有素数。这正给出素数递增列表中的相邻两项 p_r 和 p_{r+1}。",
+      "dependencies": "对应关系依赖递增素数枚举和自然数全序。固定上游使用 r.nth Nat.Prime 与 r.succ.nth Nat.Prime 表示端点。",
+      "hypotheses": "Lean 同时要求 Nat.Prime p、Nat.Prime q 以及 p<m<n<q，严格顺序特别保证 p<q。",
+      "nonvacuity": "7 和 11 都是素数，开区间的整数 8、9、10 均为合数，说明端点条件允许含有两个见证的实际间隙。",
+      "quantifiers": "对每组存在量词给出的端点 p、q，区间条件量化所有自然数 t，排除 p<t<q 内出现任何素数。",
+      "scope_and_credit": "Er76d 第 29 页用 p_r 和 p_{r+1} 表示连续素数，Bloom 的 E932 索引和固定的 Formal Conjectures 声明沿用这一定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一个内点重复两次不能使 m<n 成立，端点不能计入。只有一个合格内点的间隙没有达到目标要求的下限。",
+      "clause": "two-distinct-interior-integers",
+      "conclusion": "既有两个不同见证时可按大小排列为 m<n。Lean 的严格链也立即给出原问的两个不同且严格位于区间内的整数。",
+      "definitions": "原刊内点写作 n_1 和 n_2，冻结稿与 Lean 改用 m 和 n。两者严格排序，位置同属一对素端点之间。",
+      "dependencies": "两种写法的互推只需自然数全序和有限集合基数的含义。Finset.Ioo 的两个端点都是开端点。",
+      "hypotheses": "开区间的左右不等式与 m<n 同时成立。原题见证虽写作整数，但大于左端素数，因而自然数域覆盖全部见证。",
+      "nonvacuity": "原题间隙 (7,11) 可取 m=8、n=9。二者在同一开区间内且分别满足严格的素因子界。",
+      "quantifiers": "每个合格间隙须同时存在自然数 m、n。上游用同一个开区间过滤集合的基数至少为二来表达这一存在条件。",
+      "scope_and_credit": "这一条对应 Er76d 印刷第 29 页的 n_1<n_2，以及固定 Formal Conjectures 第 35–38 行过滤集合的基数条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "素因子等于 q−p 就不满足两侧的严格界。m>p≥2 排除了 0、1，故不会通过空的素因子条件。",
+      "clause": "strict-prime-factor-bound-on-m",
+      "conclusion": "从 P(m)<q−p 可用所有素因子不超过 P(m) 推出 Lean 条件。反向以 d=P(m) 实例化便得原不等式。",
+      "definitions": "P(m) 是 m 的最大素因子。由于 m>p≥2，m 的素因子集有限且非空，最大因子本身属于该集合。",
+      "dependencies": "转换依赖 m≥2 时最大素因子存在并确为素因子，以及 p<q 时自然数相减给出实际间隙。",
+      "hypotheses": "d 必须同时满足 Nat.Prime d 和 d∣m。端点严格有序，因此自然数减法 q−p 等于素端点的正差。",
+      "nonvacuity": "在 (7,11) 取 m=8，其唯一素因子 2 小于间隙 4。比较针对素因子，允许内点自身有更大的合数因子。",
+      "quantifiers": "选定 m 后，Lean 对每个自然数 d 断言，若 d 是素数且 d 整除 m，则 d 严格小于同一间隙的长度。",
+      "scope_and_credit": "该条件对应 Er76d 中 P(n_1) 的严格不等式。固定 Formal Conjectures 的过滤谓词对每个入选成员施加同一阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第二内点的素因子达到间隙长度即被排除，即使第一个内点合格也不能使整组见证通过。",
+      "clause": "strict-prime-factor-bound-on-n",
+      "conclusion": "若 P(n)<q−p，则每个素因子都小于 q−p。若 Lean 的全称式成立，以 d=P(n) 代入即还原原不等式。",
+      "definitions": "P(n) 是 n 的最大素因子，因 n>m>p≥2，最大素因子存在。阈值仍取同一对端点的长度。",
+      "dependencies": "该条件依赖对 n 的素因数分解和 p<q 的正间隙。对另一个见证的素因子界不能推出此项。",
+      "hypotheses": "此项以 d∣n 为前提，并与 m 的同类条件在同一组见证上合取，因此两个内点都必须通过。",
+      "nonvacuity": "在 (7,11) 取 n=9，其唯一素因子 3 小于 4，并能与满足自身条件的 m=8 同时作为见证。",
+      "quantifiers": "选定 n 后，Lean 对每个自然数 d 逐一要求，d 若为 n 的素因子，就严格小于 q−p。",
+      "scope_and_credit": "Er76d 对 P(n_2) 单独写出严格不等式。双语题面保留第二个不等式，固定目标第 9 行显式检验 n 的素因子。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e297d5cf6a0420612ba6abb8c63d494d45032f92a8a923accb08254cd4315f6c",
+  "repository": "lean4human/L4H-20261214-213834-2659-TwoSmoothNumbersInInfinitelyManyPrimeGaps",
+  "reviewer_operation": "site-review-MWwUeqF8YsUHWDfGfscoFXboYA1JaR3xS9fHds70jU0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "在 Er76d 印刷第 29 页 PDF 第 5 页式（10）后的独立问句中，Erdős 量化无穷多个指标，明确写出 p_r<n_1<n_2<p_{r+1} 及两个以 p_{r+1}−p_r 为右侧的严格素因子不等式。稿件双语保留这一完整问题。冻结 Lean 用无中间素数的两个素端点表示连续素数，见证严格排序，逐个界定两者的全部素因子。合格 r 无穷与合格左端素数无界由 p_r 的严格单调性及自然数的有限初段双向推出。单内点密度段落、索引和相邻光滑整数文献用于背景，完整两内点命题的证明或否证可分别回答原问。",
+  "source_digest": "ef40187fc65e80c2deeb08d6116f798650526a13aad5152cf7e103f324310eeb",
+  "target_id": "proposition"
+}
