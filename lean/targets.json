@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7243ec7b518e8211cf4387c2826ba70811508c7eb167e9ca510ef0bc25a36dea",
-      "source": {
-        "revision": "7c01e139bbc1d5c5d256311083845d82c7f8888b",
-        "path": "README.md",
-        "sha256": "ef40187fc65e80c2deeb08d6116f798650526a13aad5152cf7e103f324310eeb",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 29 (PDF p. 5), the paragraph starting “Is it true that for infinitely many r” after equation (10).",
-        "prior_credit": "Paul Erdős stated that the indices of gaps with at least one qualifying interior integer have density zero and noted that powers of two give infinitely many such indices. The Formal Conjectures authors recorded the two-integer question in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Let $p_r$ be the $r$th prime in increasing order, and let $P(t)$ be the largest prime factor of an integer $t\\ge 2$. Are there infinitely many indices $r$ for which there exist integers $m,n$ satisfying all of the following inequalities?\n\n$$p_r<m<n<p_{r+1},\\qquad P(m)<p_{r+1}-p_r,\\qquad P(n)<p_{r+1}-p_r.$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什第 932 题的相邻素数间隙与两个光滑数",
           "value": "形式化明确了素数间隙的长度与其中两个不同整数的素因子之间的严格条件。证明将给出出现在任意位置界限之后的合格间隙，否证则将给出所有合格间隙的位置上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "p<m<n<q 排除端点与重复见证，素性与次序确保 q−p 是正的实际间隙。素因子等于间隙时，两方的严格不等式都排除相应内点。",
+        "correspondence": {
+          "conclusion": "每个合格间隙同时拥有两个严格有序的内点，且 m 和 n 各自的每个素因子严格小于 q−p。这样的间隙的左端素数无上界。",
+          "correspondence": "合格指标无限时，严格递增的素数列使其左端素数无上界。反过来，对任意正整数 R 取 B=p_R，得到 p=p_r>p_R，从而 r>R。因 m,n>p≥2，分别对各素因子施加上界等价于 P(m)、P(n) 各自满足该上界。",
+          "definitions": "p_r 是第 r 个素数且 p_1=2。两个端点均为素数且开区间内无其他素数，恰好给出 p_r 与 p_{r+1}。P(t) 是 t≥2 的最大素因子。",
+          "hypotheses": "每个自然数界 B 都须有素数端点 p、q 以及自然数 m、n，使 B<p 且 p<m<n<q，开区间 (p,q) 内无素数。",
+          "reviewer": "site-review-MWwUeqF8YsUHWDfGfscoFXboYA1JaR3xS9fHds70jU0",
+          "scope": "审核覆盖两内点无穷性。原刊同段的至少一个内点的零密度及二的幂例证用于说明背景。固定 Formal Conjectures 两条声明均以 sorry 留空。",
+          "source_statement": "Paul Erdős，Er76d 印刷第 29 页（PDF 第 5 页），式（10）之后、式（11）之前，以 “Is it true that for infinitely many r” 开头的问句。"
+        },
+        "dependencies": "等价性使用素数递增枚举、自然数有限初段、正整数的素因数分解及开区间顺序。冻结目标直接导入 Mathlib。固定上游只用于比对陈述，审核采用源码静态读对。",
+        "domains": "指标在题面从 1 起算，固定上游 Nat.nth 从 0 起算，平移一个指标保留相邻关系和无限性。冻结 Lean 的端点、整数见证和素因子均用自然数，原题整数见证因位于素数右侧也都为正。",
+        "evidence": {
+          "audit_sha256": "dc11242a8bc3ac354a0847b32ef2b04e9104b670ad71566bb31f50b521c119ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e297d5cf6a0420612ba6abb8c63d494d45032f92a8a923accb08254cd4315f6c"
+        },
+        "nonvacuity": "间隙 (7,11) 中的 8 和 9 具有最大素因子 2 和 3，都严格小于 4，故局部条件可实现。原题进一步要求合格的左端素数无上界。",
+        "preparer": "site-publication-7c01e139bbc1d5c5d256311083845d82c7f8888b",
+        "reviewer": "site-review-MWwUeqF8YsUHWDfGfscoFXboYA1JaR3xS9fHds70jU0",
+        "source_sha256": "ef40187fc65e80c2deeb08d6116f798650526a13aad5152cf7e103f324310eeb",
+        "target_digest": "7243ec7b518e8211cf4387c2826ba70811508c7eb167e9ca510ef0bc25a36dea"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 29 (PDF p. 5), the paragraph starting “Is it true that for infinitely many r” after equation (10).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős stated that the indices of gaps with at least one qualifying interior integer have density zero and noted that powers of two give infinitely many such indices. The Formal Conjectures authors recorded the two-integer question in Lean.",
+        "revision": "7c01e139bbc1d5c5d256311083845d82c7f8888b",
+        "sha256": "ef40187fc65e80c2deeb08d6116f798650526a13aad5152cf7e103f324310eeb"
+      },
+      "state": "ready",
+      "target_digest": "7243ec7b518e8211cf4387c2826ba70811508c7eb167e9ca510ef0bc25a36dea"
     }
   }
 }
